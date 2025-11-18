@@ -1,0 +1,114 @@
+<mvc:View 
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	controllerName="com.wella.Wella_01.controller.ShowCreatedBy">
+	<Page
+		title="Requester Information"
+		titleLevel="H2"
+		showNavButton="true"
+		navButtonPress="onBackToRegistrationRequest">
+		<content>
+			<Table
+				id="idCreatedByTable"
+				inset="false">
+				<columns>
+					<Column>
+					</Column>
+				</columns>
+				<items>
+					<ColumnListItem>
+						<cells>
+							<HBox
+								class="sapUiSmallMargin">
+								<core:Icon
+									src="sap-icon://employee"
+									size="3em"
+									class="sapUiSmallMarginEnd" />
+								<VBox justifyContent="Center">
+									<Label text="Created By" />
+									<Text text="{CreatedBy}" />
+								</VBox>
+							</HBox>
+						</cells>
+					</ColumnListItem>
+					<ColumnListItem>
+						<cells>
+							<HBox
+								class="sapUiSmallMargin">
+								<core:Icon
+									src="sap-icon://email"
+									size="3em"
+									class="sapUiSmallMarginEnd" />
+								<VBox justifyContent="Center">
+									<Label text="Email address" />
+									<Text text="{Email}" />
+								</VBox>
+							</HBox>
+						</cells>
+					</ColumnListItem>
+					<ColumnListItem>
+						<cells>
+							<HBox
+								class="sapUiSmallMargin">
+								<core:Icon
+									src="sap-icon://phone"
+									size="3em"
+									class="sapUiSmallMarginEnd" />
+								<VBox justifyContent="Center">
+									<Label text="Phone number" />
+									<Text text="{Phone}" />
+								</VBox>
+							</HBox>
+						</cells>
+					</ColumnListItem>
+					<ColumnListItem>
+						<cells>
+							<HBox
+								class="sapUiSmallMargin">
+								<core:Icon
+									src="sap-icon://addresses"
+									size="3em"
+									class="sapUiSmallMarginEnd" />
+								<VBox justifyContent="Center">
+									<Label text="Street address" />
+									<Text text="{Street}" />
+								</VBox>
+							</HBox>
+						</cells>
+					</ColumnListItem>
+					<ColumnListItem>
+						<cells>
+							<HBox
+								class="sapUiSmallMargin">
+								<core:Icon
+									src="sap-icon://addresses"
+									size="3em"
+									class="sapUiSmallMarginEnd" />
+								<VBox justifyContent="Center">
+									<Label text="Physical delivery office name" />
+									<Text text="{OfficeName}" />
+								</VBox>
+							</HBox>
+						</cells>
+					</ColumnListItem>
+					<ColumnListItem>
+						<cells>
+							<HBox
+								class="sapUiSmallMargin">
+								<core:Icon
+									src="sap-icon://addresses"
+									size="3em"
+									class="sapUiSmallMarginEnd" />
+								<VBox justifyContent="Center">
+									<Label text="Postal code" />
+									<Text text="{PostCode}" />
+								</VBox>
+							</HBox>
+						</cells>
+					</ColumnListItem>
+				</items>
+			</Table>
+		</content>
+	</Page>
+</mvc:View>

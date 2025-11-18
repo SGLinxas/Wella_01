@@ -1,0 +1,179 @@
+{
+	"_version": "1.12.0",
+	"sap.app": {
+		"id": "com.wella.Wella_01",
+		"type": "application",
+		"i18n": "i18n/i18n.properties",
+		"applicationVersion": {
+			"version": "1.0.0"
+		},
+		"title": "{{appTitle}}",
+		"description": "{{appDescription}}",
+		"sourceTemplate": {
+			"id": "servicecatalog.connectivityComponentForManifest",
+			"version": "0.0.0"
+		},
+		"dataSources": {
+			"ZCYRD_SURF_ODATA_SRV": {
+				"uri": "/sap/opu/odata/sap/ZCYRD_SURF_ODATA_SRV/",
+				"type": "OData",
+				"settings": {
+					"localUri": "localService/metadata.xml"
+				}
+			}
+		}
+	},
+	"sap.ui": {
+		"technology": "UI5",
+		"icons": {
+			"icon": "",
+			"favIcon": "",
+			"phone": "",
+			"phone@2": "",
+			"tablet": "",
+			"tablet@2": ""
+		},
+		"deviceTypes": {
+			"desktop": true,
+			"tablet": true,
+			"phone": true
+		}
+	},
+	"sap.ui5": {
+		"flexEnabled": false,
+		"rootView": {
+			"viewName": "com.wella.Wella_01.view.View1",
+			"type": "XML",
+			"async": true,
+			"id": "View1"
+		},
+		"dependencies": {
+			"minUI5Version": "1.65.6",
+			"libs": {
+				"sap.ui.layout": {},
+				"sap.ui.core": {},
+				"sap.m": {}
+			}
+		},
+		"contentDensities": {
+			"compact": true,
+			"cozy": true
+		},
+		"models": {
+			"i18n": {
+				"type": "sap.ui.model.resource.ResourceModel",
+				"settings": {
+					"bundleName": "com.wella.Wella_01.i18n.i18n"
+				}
+			},
+			"dataModel": {
+				"type": "sap.ui.model.odata.v2.ODataModel",
+				"settings": {
+					"defaultOperationMode": "Server",
+					"defaultBindingMode": "OneWay",
+					"defaultCountMode": "Request"
+				},
+				"dataSource": "ZCYRD_SURF_ODATA_SRV",
+				"preload": true
+			}
+		},
+		"resources": {
+			"css": [
+				{
+					"uri": "css/style.css"
+				}
+			]
+		},
+		"routing": {
+			"config": {
+				"routerClass": "sap.m.routing.Router",
+				"viewType": "XML",
+				"async": true,
+				"viewPath": "com.wella.Wella_01.view",
+				"controlAggregation": "pages",
+				"controlId": "app",
+				"clearControlAggregation": false
+			},
+			"routes": [
+				{
+					"name": "RouteView1",
+					"pattern": "RouteView1",
+					"target": [
+						"TargetView1"
+					]
+				},
+				{
+					"name": "RouteAddRegistrationRequest",
+					"pattern": "RouteAddRegistrationRequest",
+					"target": [
+						"TargetRegistrationRequest"
+					]
+				},
+				{
+					"name": "RouteEditRegistrationRequest",
+					"pattern": "RouteEditRegistrationRequest/{RegID}",
+					"target": [
+						"TargetRegistrationRequest"
+					]
+				},
+				{
+					"name": "RouteShowCreatedBy",
+					"pattern": "RouteShowCreatedBy/{RegID}",
+					"target": [
+						"TargetShowCreatedBy"
+					]
+				},
+				{
+					"name": "RouteShowProduct",
+					"pattern": "RouteShowProduct/{RegID}/{IRCID}",
+					"target": [
+						"TargetShowProduct"
+					]
+				},
+				{
+					"name": "RouteBlank",
+					"pattern": "RouteBlank",
+					"target": [
+						"TargetBlank"
+					]
+				}
+			],
+			"targets": {
+				"TargetView1": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewName": "View1"
+				},
+				"TargetRegistrationRequest": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewName": "RegistrationRequest"
+				},
+				"TargetShowCreatedBy": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewName": "ShowCreatedBy"
+				},
+				"TargetShowProduct": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewName": "ShowProduct"
+				},
+				"TargetBlank": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewName": "Blank"
+				}
+			}
+		}
+	},
+	"sap.platform.hcp": {
+		"uri": "webapp",
+		"_version": "1.1.0"
+	}
+}

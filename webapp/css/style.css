@@ -1,0 +1,9 @@
+.BadIRCRow {
+	background-color: rgba(227, 82, 45, 0.7);
+}
+.invalidToken {
+	background-color: rgba(227, 82, 45, 0.7);
+}
+.invalidTokenizer {
+	color: #c71e1e;
+}

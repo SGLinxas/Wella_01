@@ -1,0 +1,284 @@
+<mvc:View 
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	xmlns:uxap="sap.uxap"
+	xmlns:layout="sap.ui.layout"
+	xmlns:core="sap.ui.core"
+	xmlns:grid="sap.ui.layout.cssgrid"
+	controllerName="com.wella.Wella_01.controller.RegistrationRequest">
+	<uxap:ObjectPageLayout
+		id="ObjectPageLayout"
+		showTitleInHeaderContent="true"
+		upperCaseAnchorBar="true"
+        toggleHeaderOnTitleClick="false"
+        showFooter="true"
+		enableLazyLoading="true"
+		showAnchorBar="true"
+		headerContentPinnable="false">
+		<uxap:headerTitle>
+			<uxap:ObjectPageDynamicHeaderTitle>
+				<uxap:expandedContent>
+					<Title id="headID1" level="H1" text="Registration Request Number: {Regreqid}" />
+				</uxap:expandedContent>
+				
+				<uxap:snappedHeading>
+					<Title id="headID2" level="H1" text="Registration Request Number: {Regreqid}" />
+				</uxap:snappedHeading>
+
+				<uxap:actions>
+					<Button type="Back" tooltip="Back" press="onBackToView1"/>
+					<Button id="btnCopy" type="Emphasized" text="Copy" press="onCopy" />
+					<Button id="btnUnsubmit" type="Emphasized" text="Unsubmit" press="onUnsubmit" visible="false" />
+					<Button id="btnSubmit" type="Emphasized" text="Submit" press="onSubmit" />
+				</uxap:actions>
+			</uxap:ObjectPageDynamicHeaderTitle>
+		</uxap:headerTitle>
+
+		<uxap:headerContent>
+			<FlexBox wrap="Wrap">
+
+				<HBox id="headBox">
+					<Label text="Project Name" class="sapUiSmallMarginEnd" />
+					<Text id="headDescription" text="{RegDesc}" class="sapUiLargeMarginEnd" />
+					
+					<Label text="Created By" class="sapUiSmallMarginEnd" />
+					<Link id="headCreatedBy" text="{CreatedBy}" class="sapUiLargeMarginEnd" press="onShowCreatedBy" />
+					<Text id="headEmail" text="{Email}" visible="false" />
+					
+					<Label text="Created On" class="sapUiSmallMarginEnd" />
+					<Text id="headCreatedOn" text="{
+                                                path: 'CreatedOn',
+                                                type: 'sap.ui.model.type.Date',
+                                                formatOptions: {
+                                                    pattern: 'MM/dd/yyyy',
+                                                    strictParsing: true, 
+                                                    UTC: true
+                                                }
+                                            }" class="sapUiLargeMarginEnd" />
+					
+					<Label text="Submitted Date" class="sapUiSmallMarginEnd" />
+					<Text id="headSubmittedDate" text="{
+                                                path: 'SubmitDat',
+                                                type: 'sap.ui.model.type.Date',
+                                                formatOptions: {
+                                                    pattern: 'MM/dd/yyyy',
+                                                    strictParsing: true, 
+                                                    UTC: true
+                                                }
+                                            }" class="sapUiLargeMarginEnd" />
+					
+					<Label text="Registration Request Status" class="sapUiSmallMarginEnd" />
+					<Text id="headStatus" text="{RegStatus}" />
+				</HBox>
+				
+			</FlexBox>
+		</uxap:headerContent>
+
+		<uxap:sections>
+			<uxap:ObjectPageSection id="sectionGeneral" title="General">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection>
+						<uxap:blocks>
+							<VBox 
+                                class="sapUiSmallMargin" 
+                                fitContainer="true"
+                                wrap="Wrap">
+								
+                                <grid:CSSGrid
+                                    gridAutoRows="auto"
+                                    gridTemplateColumns="50% 50%"
+                                    gridGap="0.5rem"
+                                    width="100%">
+
+                                    <VBox justifyContent="Center">
+										<Label text="Project Name" />
+										<Input id="fDescription" value="{RegDesc}" />
+                                    </VBox>
+                                    <VBox justifyContent="Center">
+										<Label text="Sub-Region" />
+										<Input id="fSubRegion" value="{Region}" enabled="false" />
+                                    </VBox>
+
+                                    <VBox justifyContent="Center">
+										<Label text="Country" />
+										<Select id="fCountry"
+											selectedKey="{CountryKey}"
+                                            forceSelection="false"
+											items="{
+												path: '/CntryVHSet',
+												sorter: {
+													path: 'CountryName',
+													descending: false
+												}
+											}">
+											<core:Item key="{CountryKey}" text="{CountryName}" />
+										</Select>
+                                    </VBox>
+                                    <VBox justifyContent="Center">
+										<Label text="Total Registration Cost Estimate ($)" />
+										<Input id="fCostEstimate" value="{RegCost}" enabled="false" />
+                                    </VBox>
+
+                                    <VBox justifyContent="Center">
+										<Label text="Launch Date" />
+										<DatePicker id="fLaunchDate" value="{
+                                                path: 'LaunchDat',
+                                                type: 'sap.ui.model.type.Date',
+                                                formatOptions: {
+                                                    pattern: 'MM/dd/yyyy',
+                                                    strictParsing: true, 
+                                                    UTC: true
+                                                }
+                                            }" />
+                                    </VBox>
+                                    <VBox justifyContent="Center">
+										<Label text="Overall Registration Timing Estimation Date" />
+										<Input id="fEstimationDate" enabled="false" value="{
+                                                path: 'RegDat',
+                                                type: 'sap.ui.model.type.Date',
+                                                formatOptions: {
+                                                    pattern: 'MM/dd/yyyy',
+                                                    strictParsing: true,
+                                                    UTC: true
+                                                }
+                                            }" />
+                                    </VBox>
+
+                                    <VBox justifyContent="Center">
+										<Label text="Estimated Registration Dossier completion date if documentation is readily available" />
+										<Input id="fCompletionDate" enabled="false" value="{
+                                                path: 'EstDat',
+                                                type: 'sap.ui.model.type.Date',
+                                                formatOptions: {
+                                                    pattern: 'MM/dd/yyyy',
+                                                    strictParsing: true, 
+                                                    UTC: true
+                                                }
+                                            }"  />
+                                    </VBox>
+                                    <VBox justifyContent="Center">
+                                    </VBox>
+
+                                    <VBox justifyContent="Center">
+										<Label text="Renewal" />
+										<Select id="fRenewal" selectedKey="{Renewal}" >
+											<core:Item key="-1" text="" />
+											<core:Item key="Yes" text="Yes" />
+											<core:Item key="No" text="No" />
+										</Select>
+                                    </VBox>
+                                    <VBox justifyContent="Center">
+                                    </VBox>
+
+                                    <VBox justifyContent="Center">
+										<Label text="Please put your comments here" />
+										<TextArea id="fComments" rows="3" width="100%" value="{Comments}" />
+                                    </VBox>
+                                    <VBox justifyContent="Center">
+                                    </VBox>
+
+                                    <VBox justifyContent="Center">
+										<Label text="Distributor Name and Address" />
+										<Input id="fDistributor" value="{Distributor}" />
+                                    </VBox>
+                                    <VBox justifyContent="Center">
+                                    </VBox>
+                                    
+                                </grid:CSSGrid>
+                            </VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+			<uxap:ObjectPageSection id="sectionRequiredDocuments" title="Required Documents">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection>
+						<uxap:blocks>
+							<VBox 
+                                class="sapUiSmallMargin" 
+                                fitContainer="true"
+                                wrap="Wrap">
+								<Table
+									id="idRequiredDocsTable"
+									inset="false">
+									<columns>
+										<Column>
+											<Text text="Country Name"/>
+										</Column>
+										<Column>
+											<Text text="Document Name"/>
+										</Column>
+										<Column>
+											<Text text="Information"/>
+										</Column>
+									</columns>
+									<items>
+									</items>
+								</Table>
+                            </VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+			<uxap:ObjectPageSection id="sectionProducts" title="Products">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection>
+						<uxap:blocks>
+							<VBox 
+                                class="sapUiSmallMargin" 
+                                fitContainer="true"
+                                wrap="Wrap">
+								<Table
+									id="idProductsTable"
+									inset="false"
+									mode="MultiSelect">
+									<headerToolbar>
+										<OverflowToolbar>
+											<content>
+												<Title id="tableTitleIRC" text="IRCs" level="H2"/>
+												<ToolbarSpacer />
+												<Button id="btnAddIRC" type="Emphasized" text="Add IRCs" press="openAddIRCDialog" />
+												<Button id="btnDeleteIRC" type="Emphasized" text="Delete IRCs" press="onDeleteIRC" />
+											</content>
+										</OverflowToolbar>
+									</headerToolbar>
+									<columns>
+										<Column>
+											<Text text="IRC Number"/>
+										</Column>
+										<Column>
+											<Text text="Product Description"/>
+										</Column>
+										<Column>
+											<Text text="House"/>
+										</Column>
+										<Column>
+											<Text text="Brand"/>
+										</Column>
+										<Column>
+											<Text text="Range/Line"/>
+										</Column>
+										<Column>
+											<Text text="Formula Specification"/>
+										</Column>
+									</columns>
+									<items>
+									</items>
+								</Table>
+                            </VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+		</uxap:sections>
+		<uxap:footer>
+			<Toolbar id="appToolbar">
+				<ToolbarSpacer />
+                <DraftIndicator id="draftIndicator"/>
+				<Button id="idSaveBtn" type="Accept" text="Save" press="onSave" />
+				<Button type="Reject" text="Close Without Changes" press="onCancel" />
+				<Button type="Reject" text="Delete" press="onDelete" />
+			</Toolbar>
+		</uxap:footer>
+	</uxap:ObjectPageLayout>
+</mvc:View>

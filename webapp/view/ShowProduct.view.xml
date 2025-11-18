@@ -1,0 +1,85 @@
+<mvc:View 
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	xmlns:uxap="sap.uxap"
+	xmlns:layout="sap.ui.layout"
+	xmlns:core="sap.ui.core"
+	xmlns:grid="sap.ui.layout.cssgrid"
+	controllerName="com.wella.Wella_01.controller.ShowProduct">
+	<uxap:ObjectPageLayout
+        showFooter="true">
+
+		<uxap:headerContent>
+			<FlexBox wrap="Wrap">
+
+				<HBox alignItems="Center" justifyContent="Center">
+					<Button type="Back" tooltip="Back" press="onBackToRegistrationRequest" class="sapUiSmallMarginEnd" />
+					<Label text="IRC Number" class="sapUiSmallMarginEnd" />
+					<Text id="headRegistrationNumber" class="sapUiLargeMarginEnd" text="{IrcId}" />
+					
+					<Label text="Product Registration Description" class="sapUiSmallMarginEnd" />
+					<Text id="headDescription" class="sapUiLargeMarginEnd" text="{IrcDesc}" />
+				</HBox>
+				
+			</FlexBox>
+		</uxap:headerContent>
+
+		<uxap:sections>
+			<uxap:ObjectPageSection id="sectionGeneral" title="General">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection>
+						<uxap:blocks>
+							<VBox 
+                                class="sapUiSmallMargin" 
+                                fitContainer="true"
+                                wrap="Wrap">
+
+                                <VBox justifyContent="Center">
+									<Label text="Core Category" />
+									<Input id="fCoreCategory" enabled="false" value="{CoreCategory}" />
+                                </VBox>
+                                <VBox justifyContent="Center">
+									<Label text="Division" />
+									<Input id="fDivision" enabled="false" value="{Division}" />
+                                </VBox>
+                                <VBox justifyContent="Center">
+									<Label text="Bulk Manufacturer" />
+									<Input id="fBulkManufacturer" enabled="false" value="{Blkmfg}" />
+                                </VBox>
+                                <VBox justifyContent="Center">
+									<Label text="Country Of Origin" />
+									<Input id="fCountryOfOrigin" enabled="false" value="{Origincntry}" />
+                                </VBox>
+                                <VBox justifyContent="Center">
+									<Label text="Filler" />
+									<Input id="fFiller" enabled="false" value="{Filler}" />
+                                </VBox>
+                                <VBox justifyContent="Center">
+									<Label text="Registration/Notification Number" />
+									<Input id="fRegistrationNotificationNumber" enabled="true" value="{Regnum}" />
+                                </VBox>
+                                <VBox justifyContent="Center">
+									<Label text="Comments related to Registration/Notification Number" />
+									<Input id="fComments" enabled="true" value="{Prodcomments}" />
+                                </VBox>
+                                <VBox justifyContent="Center">
+									<Label text="Expiration Date (If applicable)" />
+									<Input id="fExpirationDate" enabled="true" value="{Expdate}" />
+                                </VBox>
+                                
+                            </VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+		</uxap:sections>
+		<uxap:footer>
+			<OverflowToolbar id="appToolbar">
+				<ToolbarSpacer />
+                <DraftIndicator id="draftIndicator"/>
+				<Button type="Accept" text="Save" press="onSave" />
+				<Button type="Reject" text="Cancel" press="onCancel" />
+			</OverflowToolbar>
+		</uxap:footer>
+	</uxap:ObjectPageLayout>
+</mvc:View>

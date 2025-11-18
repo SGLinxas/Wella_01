@@ -1,0 +1,196 @@
+<mvc:View 
+	xmlns:mvc="sap.ui.core.mvc" 
+	xmlns="sap.m" 
+	controllerName="com.wella.Wella_01.controller.View1" 
+	displayBlock="true"
+	height="100%"
+	xmlns:core="sap.ui.core"
+	xmlns:layout="sap.ui.layout"
+	xmlns:f="sap.f"
+	xmlns:fb="sap.ui.comp.filterbar"
+	xmlns:vm="sap.ui.comp.variants">
+		<App id="app">
+			<f:DynamicPage id="dynamicPageId" headerExpanded="true">
+				<f:title>
+					<f:DynamicPageTitle>
+						<f:heading>
+							<vm:VariantManagement standardItemText="Default">
+							</vm:VariantManagement>
+						</f:heading>
+						<f:actions>
+							<ToolbarSpacer/>
+						</f:actions>
+					</f:DynamicPageTitle>
+				</f:title>
+				<f:header>
+					<f:DynamicPageHeader pinnable="true">
+						<f:content>
+							<fb:FilterBar id="filterbar" search="onSearch(false)" clear="onClear" useToolbar="false" showGoOnFB="true" showClearOnFB="true">
+								<fb:filterGroupItems>
+									<fb:FilterGroupItem groupName="A" name="A" label="Registration Request Number" visibleInFilterBar="true">
+										<fb:control>
+											<MultiInput id="oFilter1" showValueHelp="false" />
+										</fb:control>
+									</fb:FilterGroupItem>
+									<fb:FilterGroupItem groupName="A" name="B" label="Project Name / Registration Request Background" visibleInFilterBar="true">
+										<fb:control>
+											<Input id="oFilter2" submit="onSearch" />
+										</fb:control>
+									</fb:FilterGroupItem>
+									<fb:FilterGroupItem groupName="A" name="C" label="Registration Request Status" visibleInFilterBar="true">
+										<fb:control>
+											<MultiComboBox id="oFilter3" >
+												<core:Item key="DRAFT" text="DRAFT" />
+												<core:Item key="SUBMITTED" text="SUBMITTED" />
+											</MultiComboBox>
+										</fb:control>
+									</fb:FilterGroupItem>
+									<fb:FilterGroupItem groupName="A" name="D" label="Country" visibleInFilterBar="true">
+										<fb:control>
+											<MultiComboBox 
+												id="oFilter4"
+												items="{
+													path: '/CntryVH2Set',
+													sorter: { path: 'CountryName' }
+												}">
+												<core:Item key="{CountryName}" text="{CountryName}" />
+											</MultiComboBox>
+										</fb:control>
+									</fb:FilterGroupItem>
+									<fb:FilterGroupItem groupName="A" name="E" label="Created By" visibleInFilterBar="true">
+										<fb:control>
+											<MultiComboBox 
+												id="oFilter5"
+												items="{
+													path: '/CreatedByVHSet',
+													sorter: { path: 'Createdby' }
+												}">
+												<core:Item key="{Createdby}" text="{Createdby}" />
+											</MultiComboBox>
+										</fb:control>
+									</fb:FilterGroupItem>
+									<fb:FilterGroupItem groupName="A" name="F" label="Created On" visibleInFilterBar="true">
+										<fb:control>
+											<DateRangeSelection id="oFilter6" />
+										</fb:control>
+									</fb:FilterGroupItem>
+									<fb:FilterGroupItem groupName="A" name="G" label="Submitted Date" visibleInFilterBar="true">
+										<fb:control>
+											<DateRangeSelection id="oFilter7" />
+										</fb:control>
+									</fb:FilterGroupItem>
+									<fb:FilterGroupItem groupName="A" name="H" label="Launch Date" visibleInFilterBar="true">
+										<fb:control>
+											<DateRangeSelection id="oFilter8" />
+										</fb:control>
+									</fb:FilterGroupItem>
+									<fb:FilterGroupItem groupName="A" name="I" label="Estimated Registration Dossier Completion date if documentation is readily available" visibleInFilterBar="true">
+										<fb:control>
+											<DateRangeSelection id="oFilter9" />
+										</fb:control>
+									</fb:FilterGroupItem>
+									<fb:FilterGroupItem groupName="A" name="J" label="IRC Number" visibleInFilterBar="true">
+										<fb:control>
+											<MultiInput id="oFilter10" showValueHelp="false" />
+										</fb:control>
+									</fb:FilterGroupItem>
+									<fb:FilterGroupItem groupName="A" name="K" label="Formula Number" visibleInFilterBar="true">
+										<fb:control>
+											<MultiInput id="oFilter11" showValueHelp="false" />
+										</fb:control>
+									</fb:FilterGroupItem>
+									<fb:FilterGroupItem groupName="A" name="L" label="House" visibleInFilterBar="true">
+										<fb:control>
+											<MultiComboBox 
+												id="oFilter12"
+												items="{
+													path: '/HouseVHSet',
+													sorter: { path: 'Housename' }
+												}">
+												<core:Item key="{House}" text="{Housename}" />
+											</MultiComboBox>
+										</fb:control>
+									</fb:FilterGroupItem>
+									<fb:FilterGroupItem groupName="A" name="M" label="Brand" visibleInFilterBar="true">
+										<fb:control>
+											<MultiComboBox id="oFilter13"
+												items="{
+													path: '/BrandVHSet',
+													sorter: { path: 'Brandname' },
+													templateShareable: false
+												}">
+												<core:Item key="{Brand}" text="{Brandname}" />
+											</MultiComboBox>
+										</fb:control>
+									</fb:FilterGroupItem>
+									<fb:FilterGroupItem groupName="A" name="N" label="Range/Line" visibleInFilterBar="true">
+										<fb:control>
+											<MultiComboBox id="oFilter14"
+												items="{
+													path: '/RLineVHSet',
+													sorter: { path: 'Rlinename' }
+												}">
+												<core:Item key="{Rangeline}" text="{Rlinename}" />
+											</MultiComboBox>
+										</fb:control>
+									</fb:FilterGroupItem>
+								</fb:filterGroupItems>
+							</fb:FilterBar>
+						</f:content>
+					</f:DynamicPageHeader>
+				</f:header>
+				<f:content>
+					<Table
+						id="idRegistrationsTable"
+						inset="false"
+	                    class="sapUiLargeMarginBottom">
+						<headerToolbar>
+							<OverflowToolbar>
+								<content>
+									<Title id="tableTitle" text="Registration Requests" level="H2"/>
+									<ToolbarSpacer />
+									<Button
+										id="btnAddRegistration"
+										type="Transparent"
+										icon="sap-icon://add"
+										press="addRegistration" />
+								</content>
+							</OverflowToolbar>
+						</headerToolbar>
+						<columns>
+							<Column>
+								<Text text="Registration Request Number"/>
+							</Column>
+							<Column>
+								<Text text="Registration Request Description"/>
+							</Column>
+							<Column>
+								<Text text="Status"/>
+							</Column>
+							<Column>
+								<Text text="Created By"/>
+							</Column>
+							<Column>
+								<Text text="Created On"/>
+							</Column>
+							<Column>
+								<Text text="Country"/>
+							</Column>
+							<Column>
+								<Text text="Submitted Date"/>
+							</Column>
+						</columns>
+						<items>
+						</items>
+					</Table>
+				</f:content>
+				<f:footer>
+					<OverflowToolbar>
+						<ToolbarSpacer/>
+						<Button type="Accept" text="Save"/>
+						<Button type="Reject" text="Cancel"/>
+					</OverflowToolbar>
+				</f:footer>
+			</f:DynamicPage>
+		</App>
+</mvc:View>

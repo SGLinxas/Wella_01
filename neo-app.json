@@ -1,0 +1,70 @@
+{
+	"welcomeFile": "/webapp/index.html",
+	"routes": [{
+		"path": "/resources",
+		"target": {
+			"type": "service",
+			"name": "sapui5",
+			"entryPath": "/resources"
+		},
+		"description": "SAPUI5 Resources"
+	}, {
+		"path": "/test-resources",
+		"target": {
+			"type": "service",
+			"name": "sapui5",
+			"entryPath": "/test-resources"
+		},
+		"description": "SAPUI5 Resources"
+	}, {
+		"path": "/webapp/resources",
+		"target": {
+			"type": "service",
+			"name": "sapui5",
+			"entryPath": "/resources"
+		},
+		"description": "SAPUI5 Resources"
+	}, {
+		"path": "/webapp/test-resources",
+		"target": {
+			"type": "service",
+			"name": "sapui5",
+			"entryPath": "/test-resources"
+		},
+		"description": "SAPUI5 Test Resources"
+	}, {
+		"path": "/sap/opu/odata",
+		"target": {
+			"type": "destination",
+			"name": "QS4_400",
+			"entryPath": "/sap/opu/odata"
+		},
+		"description": "QS4_400"
+	}, {
+		"path": "/services/userapi",
+		"target": {
+			"type": "service",
+			"name": "userapi"
+		}
+	}],
+	"sendWelcomeFileRedirect": true,
+	"securityConstraints": [{
+		"permission": "Requestor",
+		"description": "Requestor",
+		"protectedPaths": [
+			"/security/Requestor.txt"
+		]
+	}, {
+		"permission": "RegistrationTeam",
+		"description": "RegistrationTeam",
+		"protectedPaths": [
+			"/security/RegistrationTeam.txt"
+		]
+	}, {
+		"permission": "RegistrationTeamAdmin",
+		"description": "RegistrationTeamAdmin",
+		"protectedPaths": [
+			"/security/RegistrationTeamAdmin.txt"
+		]
+	}]
+}

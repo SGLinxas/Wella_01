@@ -1,0 +1,127 @@
+<edmx:Edmx xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx"
+	xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData" Version="1.0">
+	<edmx:DataServices m:DataServiceVersion="2.0">
+		<Schema xmlns="http://schemas.microsoft.com/ado/2008/09/edm" Namespace="ZCYRD_SURF_ODATA_SRV" xml:lang="en" sap:schema-version="1">
+			<EntityType Name="IrcData" sap:content-version="1">
+				<Key><PropertyRef Name="IrcId"/></Key><Property Name="Materialno" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Material" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="IrcId" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Material" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="IrcDesc" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Description" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Division" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Division Description"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Corecategoryid" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="CORECATEGORYID"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Corecategory" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Prod Grp Desc."
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Corecategorytext" Type="Edm.String" Nullable="false" MaxLength="60" sap:unicode="false" sap:label="Mat.Grp Desc. 2"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Houseid" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="HOUSEID" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="House" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Product Hierarchy Text"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Brandid" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="BRANDID" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Brand" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Product Hierarchy Text"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Rangelineid" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="Prod.hierarchy"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Rangeline" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Product Hierarchy Text"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Formulano" Type="Edm.String" Nullable="false" MaxLength="70" sap:unicode="false" sap:label="Char. Value"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Frmlextno" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="FRMLEXTNO" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/></EntityType>
+			<EntityType Name="Product" sap:content-version="1">
+				<Key><PropertyRef Name="Prodregid"/></Key><Property Name="Prodregid" Type="Edm.String" Nullable="false" MaxLength="14" sap:unicode="false" sap:label="Registration Req ID"
+					sap:updatable="false"/><Property Name="IrcId" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Material" sap:updatable="false"/><Property Name="IrcDesc" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Description" sap:sortable="false"
+					sap:filterable="false"/><Property Name="ProdRegstat" Type="Edm.String" MaxLength="20" sap:unicode="false" sap:label="Prod Reg Status" sap:sortable="false"
+					sap:filterable="false"/><Property Name="CoreCategory" Type="Edm.String" MaxLength="60" sap:unicode="false" sap:label="Mat.Grp Desc. 2" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false"/><Property Name="Division" Type="Edm.String" MaxLength="20" sap:unicode="false" sap:label="Name" sap:updatable="false" sap:sortable="false"/><Property Name="House" Type="Edm.String" MaxLength="18" sap:unicode="false" sap:label="Prod.hierarchy" sap:updatable="false"
+					sap:sortable="false"/><Property Name="Brand" Type="Edm.String" MaxLength="18" sap:unicode="false" sap:label="Prod.hierarchy" sap:updatable="false"
+					sap:sortable="false"/><Property Name="Rangeline" Type="Edm.String" MaxLength="18" sap:unicode="false" sap:label="Prod.hierarchy" sap:updatable="false"
+					sap:sortable="false"/><Property Name="Frmlno" Type="Edm.String" MaxLength="500" sap:unicode="false" sap:label="Formula Spec" sap:updatable="false"
+					sap:sortable="false"/><Property Name="Blkmfg" Type="Edm.String" MaxLength="1000" sap:unicode="false" sap:label="Bulk Manufacturer" sap:updatable="false"
+					sap:sortable="false"/><Property Name="Origincntry" Type="Edm.String" MaxLength="3" sap:unicode="false" sap:label="Country" sap:updatable="false"
+					sap:sortable="false"/><Property Name="Filler" Type="Edm.String" MaxLength="100" sap:unicode="false" sap:label="Filler" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false"/><Property Name="Regnum" Type="Edm.String" MaxLength="100" sap:unicode="false" sap:label="Registration Number" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false"/><Property Name="Prodcomments" Type="Edm.String" MaxLength="1000" sap:unicode="false" sap:label="Comments" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false"/><Property Name="Expdate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Date" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false"/><NavigationProperty Name="RegistrationSet" Relationship="ZCYRD_SURF_ODATA_SRV.RegToProd" FromRole="ToRole_RegToProd"
+					ToRole="FromRole_RegToProd"/></EntityType>
+			<EntityType Name="Registration" sap:content-version="1">
+				<Key><PropertyRef Name="Regreqid"/></Key><Property Name="Regreqid" Type="Edm.String" Nullable="false" MaxLength="14" sap:unicode="false" sap:label="Registration Req ID"
+					sap:updatable="false"/><Property Name="RegDesc" Type="Edm.String" MaxLength="100" sap:unicode="false" sap:label="Reg Req Desc" sap:sortable="false"/><Property Name="RegStatus" Type="Edm.String" MaxLength="20" sap:unicode="false" sap:label="Reg Req Stat"/><Property Name="CreatedBy" Type="Edm.String" MaxLength="100" sap:unicode="false" sap:label="Created By"/><Property Name="CreatedOn" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Date"/><Property Name="SubmitDat" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Date"/><Property Name="LaunchDat" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Date"/><Property Name="EstDat" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Date"/><Property Name="Renewal" Type="Edm.String" MaxLength="3" sap:unicode="false" sap:label="Renewal" sap:sortable="false"/><Property Name="Country" Type="Edm.String" MaxLength="3" sap:unicode="false" sap:label="Country"/><Property Name="Distributor" Type="Edm.String" MaxLength="100" sap:unicode="false" sap:label="Distributor"/><Property Name="Email" Type="Edm.String" MaxLength="255" sap:unicode="false" sap:label="Email Address" sap:sortable="false"/><Property Name="Phone" Type="Edm.String" MaxLength="18" sap:unicode="false" sap:label="Phone Number" sap:sortable="false"/><Property Name="Street" Type="Edm.String" MaxLength="255" sap:unicode="false" sap:label="Street Address" sap:sortable="false"/><Property Name="OfficeName" Type="Edm.String" MaxLength="100" sap:unicode="false" sap:label="Phy Deliv office Nam" sap:sortable="false"/><Property Name="PostCode" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:label="Postal code" sap:sortable="false"/><Property Name="Region" Type="Edm.String" MaxLength="50" sap:unicode="false" sap:label="Sub Region" sap:sortable="false"/><Property Name="RegCost" Type="Edm.Decimal" Precision="12" Scale="6" sap:unicode="false" sap:label="Cost" sap:sortable="false"/><Property Name="RegDat" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Date" sap:sortable="false"/><Property Name="Comments" Type="Edm.String" MaxLength="1000" sap:unicode="false" sap:label="Comments" sap:sortable="false"/><NavigationProperty Name="ProductSet" Relationship="ZCYRD_SURF_ODATA_SRV.RegToProd" FromRole="FromRole_RegToProd" ToRole="ToRole_RegToProd"/><NavigationProperty Name="RegProductSet" Relationship="ZCYRD_SURF_ODATA_SRV.RegToRegProd" FromRole="FromRole_RegToRegProd"
+					ToRole="ToRole_RegToRegProd"/></EntityType>
+			<EntityType Name="CreatedByVH" sap:content-version="1">
+				<Key><PropertyRef Name="Createdby"/></Key><Property Name="Createdby" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Created By"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/></EntityType>
+			<EntityType Name="RLineVH" sap:content-version="1">
+				<Key><PropertyRef Name="Rangeline"/></Key><Property Name="Rangeline" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="Prod.hierarchy"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Rlinename" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Product Hierarchy Text"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/></EntityType>
+			<EntityType Name="BrandVH" sap:content-version="1">
+				<Key><PropertyRef Name="Brand"/></Key><Property Name="Brand" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="Prod.hierarchy"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Brandname" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Product Hierarchy Text"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/></EntityType>
+			<EntityType Name="HouseVH" sap:content-version="1">
+				<Key><PropertyRef Name="House"/></Key><Property Name="House" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="Prod.hierarchy"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Housename" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Product Hierarchy Text"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/></EntityType>
+			<EntityType Name="RegProduct" sap:content-version="1">
+				<Key><PropertyRef Name="Prodregid"/></Key><Property Name="Prodregid" Type="Edm.String" Nullable="false" MaxLength="14" sap:unicode="false" sap:label="Registration Req ID"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="IrcId" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Material" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="IrcDesc" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Description" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ProdRegstat" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Prod Reg Status"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CoreCategory" Type="Edm.String" Nullable="false" MaxLength="60" sap:unicode="false" sap:label="Mat.Grp Desc. 2"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Division" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Name" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="House" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="Prod.hierarchy"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Brand" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="Prod.hierarchy"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Rangeline" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="Prod.hierarchy"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Frmlno" Type="Edm.String" Nullable="false" MaxLength="500" sap:unicode="false" sap:label="Formula Spec"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Blkmfg" Type="Edm.String" Nullable="false" MaxLength="1000" sap:unicode="false" sap:label="Bulk Manufacturer"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Origincntry" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Country" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Filler" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Filler" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Regnum" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Registration Number"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Prodcomments" Type="Edm.String" Nullable="false" MaxLength="1000" sap:unicode="false" sap:label="Comments"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Expdate" Type="Edm.DateTime" Nullable="false" Precision="7" sap:unicode="false" sap:label="Date" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><NavigationProperty Name="Registration" Relationship="ZCYRD_SURF_ODATA_SRV.RegToRegProd" FromRole="ToRole_RegToRegProd"
+					ToRole="FromRole_RegToRegProd"/></EntityType>
+			<EntityType Name="SurfData" sap:content-version="1">
+				<Key><PropertyRef Name="Regreqid"/></Key><Property Name="Regreqid" Type="Edm.String" Nullable="false" MaxLength="14" sap:unicode="false" sap:label="Registration Req ID"
+					sap:creatable="false" sap:updatable="false"/><Property Name="IrcId" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Material" sap:creatable="false" sap:updatable="false"/><Property Name="House" Type="Edm.String" MaxLength="18" sap:unicode="false" sap:label="Prod.hierarchy" sap:creatable="false"
+					sap:updatable="false"/><Property Name="Brand" Type="Edm.String" MaxLength="18" sap:unicode="false" sap:label="Prod.hierarchy" sap:creatable="false"
+					sap:updatable="false"/><Property Name="Rangeline" Type="Edm.String" MaxLength="18" sap:unicode="false" sap:label="Prod.hierarchy" sap:creatable="false"
+					sap:updatable="false"/><Property Name="Frmlno" Type="Edm.String" MaxLength="500" sap:unicode="false" sap:label="Formula Spec" sap:creatable="false"
+					sap:updatable="false"/><Property Name="Country" Type="Edm.String" MaxLength="3" sap:unicode="false" sap:label="Country" sap:creatable="false" sap:updatable="false"/><Property Name="LaunchDat" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Date" sap:creatable="false"
+					sap:updatable="false"/><Property Name="EstDat" Type="Edm.DateTime" Precision="5" sap:unicode="false" sap:label="Date" sap:creatable="false" sap:updatable="false"/><Property Name="CreatedOn" Type="Edm.DateTime" Precision="3" sap:unicode="false" sap:label="Date" sap:creatable="false"
+					sap:updatable="false"/><Property Name="CreatedBy" Type="Edm.String" MaxLength="100" sap:unicode="false" sap:label="Created By" sap:creatable="false"
+					sap:updatable="false"/><Property Name="SubmitDat" Type="Edm.DateTime" Precision="2" sap:unicode="false" sap:label="Date" sap:creatable="false"
+					sap:updatable="false"/><Property Name="RegDesc" Type="Edm.String" MaxLength="100" sap:unicode="false" sap:label="Reg Req Desc" sap:creatable="false"
+					sap:updatable="false"/><Property Name="RegStatus" Type="Edm.String" MaxLength="20" sap:unicode="false" sap:label="Reg Req Stat" sap:creatable="false"
+					sap:updatable="false"/><NavigationProperty Name="RegistrationSet" Relationship="ZCYRD_SURF_ODATA_SRV.SurfToReg" FromRole="FromRole_SurfToReg"
+					ToRole="ToRole_SurfToReg"/></EntityType>
+			<Association Name="RegToRegProd" sap:content-version="1"><End Type="ZCYRD_SURF_ODATA_SRV.Registration" Multiplicity="1" Role="FromRole_RegToRegProd"/><End Type="ZCYRD_SURF_ODATA_SRV.RegProduct" Multiplicity="*" Role="ToRole_RegToRegProd"/>
+				<ReferentialConstraint>
+					<Principal Role="FromRole_RegToRegProd"><PropertyRef Name="Regreqid"/></Principal>
+					<Dependent Role="ToRole_RegToRegProd"><PropertyRef Name="Prodregid"/></Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<Association Name="RegToProd" sap:content-version="1"><End Type="ZCYRD_SURF_ODATA_SRV.Registration" Multiplicity="1" Role="FromRole_RegToProd"/><End Type="ZCYRD_SURF_ODATA_SRV.Product" Multiplicity="*" Role="ToRole_RegToProd"/>
+				<ReferentialConstraint>
+					<Principal Role="FromRole_RegToProd"><PropertyRef Name="Regreqid"/></Principal>
+					<Dependent Role="ToRole_RegToProd"><PropertyRef Name="Prodregid"/></Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<Association Name="SurfToReg" sap:content-version="1"><End Type="ZCYRD_SURF_ODATA_SRV.SurfData" Multiplicity="*" Role="FromRole_SurfToReg"/><End Type="ZCYRD_SURF_ODATA_SRV.Registration" Multiplicity="*" Role="ToRole_SurfToReg"/>
+				<ReferentialConstraint>
+					<Principal Role="FromRole_SurfToReg"><PropertyRef Name="Regreqid"/></Principal>
+					<Dependent Role="ToRole_SurfToReg"><PropertyRef Name="Regreqid"/></Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<EntityContainer Name="ZCYRD_SURF_ODATA_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx"><EntitySet Name="IrcDataSet" EntityType="ZCYRD_SURF_ODATA_SRV.IrcData" sap:creatable="false" sap:updatable="false" sap:deletable="false"
+				sap:pageable="false" sap:content-version="1"/><EntitySet Name="ProductSet" EntityType="ZCYRD_SURF_ODATA_SRV.Product" sap:creatable="false" sap:updatable="false" sap:deletable="false"
+				sap:pageable="false" sap:content-version="1"/><EntitySet Name="RegistrationSet" EntityType="ZCYRD_SURF_ODATA_SRV.Registration" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:content-version="1"/><EntitySet Name="CreatedByVHSet" EntityType="ZCYRD_SURF_ODATA_SRV.CreatedByVH" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:content-version="1"/><EntitySet Name="RLineVHSet" EntityType="ZCYRD_SURF_ODATA_SRV.RLineVH" sap:creatable="false" sap:updatable="false" sap:deletable="false"
+				sap:pageable="false" sap:content-version="1"/><EntitySet Name="BrandVHSet" EntityType="ZCYRD_SURF_ODATA_SRV.BrandVH" sap:creatable="false" sap:updatable="false" sap:deletable="false"
+				sap:pageable="false" sap:content-version="1"/><EntitySet Name="HouseVHSet" EntityType="ZCYRD_SURF_ODATA_SRV.HouseVH" sap:creatable="false" sap:updatable="false" sap:deletable="false"
+				sap:pageable="false" sap:content-version="1"/><EntitySet Name="RegProductSet" EntityType="ZCYRD_SURF_ODATA_SRV.RegProduct" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:content-version="1"/><EntitySet Name="SurfDataSet" EntityType="ZCYRD_SURF_ODATA_SRV.SurfData" sap:creatable="false" sap:updatable="false" sap:deletable="false"
+				sap:pageable="false" sap:content-version="1"/>
+				<AssociationSet Name="RegToProdSet" Association="ZCYRD_SURF_ODATA_SRV.RegToProd" sap:creatable="false" sap:updatable="false"
+					sap:deletable="false" sap:content-version="1"><End EntitySet="RegistrationSet" Role="FromRole_RegToProd"/><End EntitySet="ProductSet" Role="ToRole_RegToProd"/></AssociationSet>
+				<AssociationSet Name="SurfToRegSet" Association="ZCYRD_SURF_ODATA_SRV.SurfToReg" sap:creatable="false" sap:updatable="false"
+					sap:deletable="false" sap:content-version="1"><End EntitySet="SurfDataSet" Role="FromRole_SurfToReg"/><End EntitySet="RegistrationSet" Role="ToRole_SurfToReg"/></AssociationSet>
+				<AssociationSet Name="RegToRegProdSet" Association="ZCYRD_SURF_ODATA_SRV.RegToRegProd" sap:creatable="false" sap:updatable="false"
+					sap:deletable="false" sap:content-version="1"><End EntitySet="RegistrationSet" Role="FromRole_RegToRegProd"/><End EntitySet="RegProductSet" Role="ToRole_RegToRegProd"/></AssociationSet>
+			</EntityContainer><atom:link xmlns:atom="http://www.w3.org/2005/Atom" rel="self" href="./sap/ZCYRD_SURF_ODATA_SRV/$metadata"/><atom:link xmlns:atom="http://www.w3.org/2005/Atom" rel="latest-version" href="./sap/ZCYRD_SURF_ODATA_SRV/$metadata"/></Schema>
+	</edmx:DataServices>
+</edmx:Edmx>

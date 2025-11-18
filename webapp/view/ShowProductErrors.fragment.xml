@@ -1,0 +1,32 @@
+<core:FragmentDefinition 
+    xmlns="sap.m" 
+    xmlns:core="sap.ui.core">
+    <Dialog id="showProductErrorsDialog" title="Product Errors">
+		<VBox 
+            class="sapUiSmallMargin" 
+            fitContainer="true">
+			<Table
+				id="idProductErrorTable"
+				inset="false">
+				<columns>
+					<Column
+                        width="12em"
+                        hAlign="Center">
+						<Text text="Severity"/>
+					</Column>
+					<Column>
+						<Text text="Message"/>
+					</Column>
+				</columns>
+				<items>
+				</items>
+			</Table>
+        </VBox>
+        <beginButton>
+			<Button id="btnErrorAccept" type="Accept" text="Accept Warnings and Submit" press="onAcceptErrorDialog" />
+        </beginButton>
+        <endButton>
+            <Button id="btnErrorClose" text="Close" press="onCloseErrorDialog"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>
